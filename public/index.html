@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Vexor — Painel do cliente</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ff8a00'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='19' font-weight='bold' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/client.css">
+<link rel="stylesheet" href="assets/history.css">
+<link rel="stylesheet" href="assets/auth.css">
+</head>
+<body class="auth-pending">
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.5h8.5"/><path d="M17.5 7.5H20"/><circle cx="15" cy="7.5" r="2.2"/><path d="M4 16.5h2.5"/><path d="M11.5 16.5H20"/><circle cx="9" cy="16.5" r="2.2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 8h10"/><path d="M18 8h2"/><circle cx="16" cy="8" r="2"/><path d="M4 16h4"/><path d="M12 16h8"/><circle cx="10" cy="16" r="2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8.5" r="4"/><path d="M11 11.5l9 9"/><path d="M17.5 18l2-2"/><path d="M14.5 15l2-2"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 19.5h15"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/><path d="M8 7h8"/><path d="M8 10.5h5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.7-3.5 3.6-5.6 7.2-5.6s6.5 2.1 7.2 5.6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.3 3.9 5.2 3.9 8.5s-1.3 6.2-3.9 8.5c-2.6-2.3-3.9-5.2-3.9-8.5S9.4 5.8 12 3.5z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 13h8v7H8z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-6 6"/><path d="M10 20H4v-6"/><path d="M4 20l6-6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5"/><path d="M14 11v5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10.5 9l5 3-5 3z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8 8"/><path d="M18 14v5H5V6h5"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11" rx="1.8"/><path d="M9 20h6"/><path d="M12 15.5V20"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2"/><path d="M12 18.5v2"/><path d="M20.5 12h-2"/><path d="M5.5 12h-2"/><path d="M18 6l-1.4 1.4"/><path d="M7.4 16.6L6 18"/><path d="M18 18l-1.4-1.4"/><path d="M7.4 7.4L6 6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4.2 12 2.2-6H21"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.7v5.4c0 4.1-2.8 7.4-7 9-4.2-1.6-7-4.9-7-9V6.2z"/><path d="M8.8 12.2l2.1 2.1 4.4-4.5"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4 8.8a12.5 12.5 0 0 1 16 0"/><path d="M7 12.2a8 8 0 0 1 10 0"/><path d="M10 15.6a3.5 3.5 0 0 1 4 0"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 8l3.5 3L12 5l4.5 6L20 8l-1.3 9H5.3z"/><path d="M6 20h12"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M7.5 6.5c3-1.3 6-1.3 9 0"/><path d="M6 7.5c-1.6 2.4-2.2 5.2-2 8.2 1.2 1.1 2.7 1.9 4.4 2.3l.9-1.6"/><path d="M18 7.5c1.6 2.4 2.2 5.2 2 8.2-1.2 1.1-2.7 1.9-4.4 2.3l-.9-1.6"/><circle cx="9.5" cy="12.5" r="1.1"/><circle cx="14.5" cy="12.5" r="1.1"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l8.5 15h-17z"/><path d="M12 9v4.5"/><circle cx="12" cy="16.5" r=".8"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9.5 3.5v3"/><path d="M14.5 3.5v3"/><path d="M9.5 17.5v3"/><path d="M14.5 17.5v3"/><path d="M3.5 9.5h3"/><path d="M3.5 14.5h3"/><path d="M17.5 9.5h3"/><path d="M17.5 14.5h3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3.5L5.5 13H11l-1 7.5L18.5 11H13z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 5h4.5A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-mark">V</span>
+    <span class="brand-name">VEXOR</span>
+  </div>
+  <div class="topbar-label">
+    <svg class="ic"><use href="#i-grid"/></svg>
+    <span>Painel do cliente</span>
+  </div>
+  <div class="topbar-right">
+    <button class="lang" type="button"><svg class="ic"><use href="#i-globe"/></svg><span>PT</span></button>
+    <div class="topbar-user" id="topbar-user">
+      <span class="topbar-user-name" id="topbar-user-name">—</span>
+      <span class="topbar-role" id="topbar-role">Cliente</span>
+      <button class="lang topbar-logout" type="button" id="auth-logout"><svg class="ic"><use href="#i-logout"/></svg><span>Sair</span></button>
+    </div>
+    <div class="avatar-stack" aria-label="Perfis conectados">
+      <span class="avatar avatar-client" id="top-client" title="Cliente"><span class="avatar-fallback">CL</span><img alt="" hidden></span>
+      <span class="avatar avatar-owner" id="top-owner" title="Dono"><span class="avatar-fallback">DN</span><img alt="" hidden><span class="online"></span></span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <nav class="side-group">
+      <div class="side-label">Painel</div>
+      <button class="side-item active" type="button" data-page="dashboard"><svg class="ic"><use href="#i-grid"/></svg><span>Página inicial</span></button>
+      <button class="side-item" type="button" data-page="customize" data-owner-only><svg class="ic"><use href="#i-sliders"/></svg><span>Customizar client</span></button>
+      <button class="side-item" type="button" data-page="config" data-owner-only><svg class="ic"><use href="#i-settings"/></svg><span>Minhas configurações</span></button>
+    </nav>
+    <nav class="side-group">
+      <div class="side-label">Produtos</div>
+      <button class="side-item" type="button" data-page="keys" data-owner-only><svg class="ic"><use href="#i-key"/></svg><span>Gerar keys</span></button>
+      <button class="side-item" type="button" data-page="history" data-owner-only><svg class="ic"><use href="#i-history"/></svg><span>Histórico de builds</span></button>
+      <button class="side-item" type="button" data-page="downloads" data-download><svg class="ic"><use href="#i-download"/></svg><span>Downloads</span></button>
+      <button class="side-item" type="button" data-page="redeem"><svg class="ic"><use href="#i-key"/></svg><span>Resgatar licença</span></button>
+    </nav>
+    <nav class="side-group">
+      <div class="side-label">Atendimento</div>
+      <button class="side-item" type="button" data-page="help"><svg class="ic"><use href="#i-help"/></svg><span>Central de ajuda</span></button>
+    </nav>
+  </aside>
+
+  <main>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="view active" id="view-dashboard">
+      <div class="page">
+        <h1>Seu painel</h1>
+        <p class="page-sub">Suas configurações, seus produtos e seus recursos em um só lugar.</p>
+
+        <div class="welcome">
+          <div class="welcome-avatar"><svg class="ic"><use href="#i-user"/></svg></div>
+          <div class="welcome-copy">
+            <h2>Olá, bem-vindo ao Vexor Services</h2>
+            <p>Bom ter você por aqui. O que vamos fazer hoje?</p>
+          </div>
+          <button class="btn" type="button" data-page="customize" data-owner-only>Personalizar interface <svg class="ic"><use href="#i-arrow"/></svg></button>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="dash-grid">
+          <div>
+            <div class="sec-head">
+              <h3>Acesso rápido</h3>
+              <p>Continue de onde você precisa.</p>
+            </div>
+            <div class="quick">
+              <button class="quick-row" type="button" data-page="downloads" data-download>
+                <svg class="ic q-ic"><use href="#i-download"/></svg>
+                <span class="quick-copy"><b>Downloads</b><small>Confira os arquivos disponíveis no painel.</small></span>
+                <svg class="ic chev"><use href="#i-chev"/></svg>
+              </button>
+              <button class="quick-row" type="button" data-page="redeem" data-client-only>
+                <svg class="ic q-ic"><use href="#i-key"/></svg>
+                <span class="quick-copy"><b>Resgatar licença</b><small>Ative sua chave para liberar os downloads.</small></span>
+                <svg class="ic chev"><use href="#i-chev"/></svg>
+              </button>
+              <button class="quick-row" type="button" data-page="keys" data-owner-only>
+                <svg class="ic q-ic"><use href="#i-key"/></svg>
+                <span class="quick-copy"><b>Gerar keys</b><small>Gerencie suas licenças de cadastro.</small></span>
+                <svg class="ic chev"><use href="#i-chev"/></svg>
+              </button>
+              <button class="quick-row" type="button" data-page="customize" data-owner-only>
+                <svg class="ic q-ic"><use href="#i-sliders"/></svg>
+                <span class="quick-copy"><b>Customizar client</b><small>Deixe suas interfaces do seu jeito.</small></span>
+                <svg class="ic chev"><use href="#i-chev"/></svg>
+              </button>
+              <button class="quick-row" type="button" data-page="config" data-owner-only>
+                <svg class="ic q-ic"><use href="#i-settings"/></svg>
+                <span class="quick-copy"><b>Minhas configurações</b><small>Acesse seus temas personalizados.</small></span>
+                <svg class="ic chev"><use href="#i-chev"/></svg>
+              </button>
+              <button class="quick-row" type="button" data-page="history" data-owner-only>
+                <svg class="ic q-ic"><use href="#i-history"/></svg>
+                <span class="quick-copy"><b>Histórico de builds</b><small>Consulte suas gerações e os logs.</small></span>
+                <svg class="ic chev"><use href="#i-chev"/></svg>
+              </button>
+            </div>
+            <div class="help-line">
+              <svg class="ic"><use href="#i-help"/></svg>
+              Precisa de uma mão? <a href="#" onclick="return false">Veja as guias de ajuda</a>
+            </div>
+          </div>
+
+          <aside class="env">
+            <div class="env-title">Seu ambiente</div>
+            <div class="env-grid">
+              <div class="env-cell"><label>Ambiente</label><span>Local</span></div>
+              <div class="env-cell"><label>Tipo de projeto</label><span>Vexor Executor</span></div>
+              <div class="env-cell"><label>Configurações salvas</label><span>1</span></div>
+              <div class="env-cell"><label>Builds concluídos</label><span>1</span></div>
+              <div class="env-cell"><label>Builds em andamento</label><span>0</span></div>
+              <div class="env-cell"><label>Idioma</label><span>Português (Brasil)</span></div>
+            </div>
+            <button class="saved" type="button" data-page="config" data-owner-only>
+              <svg class="ic"><use href="#i-sliders"/></svg>
+              <span>1 configuração salva</span>
+              <svg class="ic chev"><use href="#i-chev"/></svg>
+            </button>
+            <div class="env-hr"></div>
+            <div class="services">
+              <h4>Serviços locais</h4>
+              <div class="svc-row"><span>Bridge local</span><span class="status" id="svc-bridge"><i class="dot"></i><span>Online</span></span></div>
+              <div class="svc-row"><span>KeyAuth</span><span class="status" id="svc-keyauth"><i class="dot"></i><span>Online</span></span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DOWNLOADS ================= -->
+    <section class="view" id="view-downloads">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h1>Downloads disponíveis</h1>
+            <p class="page-sub">Recursos e arquivos prontos para baixar diretamente no painel.</p>
+          </div>
+          <button class="btn" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Atualizar</button>
+        </div>
+
+        <div class="dl-locked" id="downloads-locked" hidden>
+          <span class="dl-locked-icon"><svg class="ic"><use href="#i-lock"/></svg></span>
+          <b>Downloads bloqueados</b>
+          <p>Resgate uma licença KeyAuth válida para liberar o canal de downloads.</p>
+          <button class="btn btn-accent" type="button" data-page="redeem"><svg class="ic"><use href="#i-key"/></svg>Resgatar licença</button>
+        </div>
+
+        <div class="dl-card" data-download-card>
+          <div>
+            <h3>Vexor Menu</h3>
+            <p class="dl-tag">Loader · Windows</p>
+            <p class="dl-meta">Gerado em 09/12/2026, 01:24:26</p>
+            <p class="dl-size">7.38 MB</p>
+          </div>
+          <button class="ibtn" type="button" aria-label="Baixar"><svg class="ic"><use href="#i-download"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REDEEM LICENSE ================= -->
+    <section class="view" id="view-redeem">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h1>Resgatar licença</h1>
+            <p class="page-sub">Valide sua chave KeyAuth para liberar o canal de downloads.</p>
+          </div>
+        </div>
+
+        <div class="redeem-grid">
+          <section class="panel redeem-panel">
+            <div class="panel-head">
+              <h3>Ativar licença</h3>
+              <p>Cole a chave recebida na compra. Ela é validada no KeyAuth e não fica salva no navegador.</p>
+            </div>
+            <form class="redeem-form" id="redeem-form" autocomplete="off">
+              <div class="field">
+                <label for="redeem-key">Licença KeyAuth</label>
+                <input class="input mono redeem-input" id="redeem-key" name="key" type="text" placeholder="VEXOR-XXXXX-XXXXX-XXXXX-XXXXX" spellcheck="false" autocomplete="off" required>
+                <p class="hint" id="redeem-hint">A validação acontece localmente pelo bridge e é vinculada à sua conta.</p>
+              </div>
+              <p class="redeem-msg" id="redeem-msg" role="alert" hidden></p>
+              <button class="btn btn-accent btn-block redeem-submit" type="submit" id="redeem-submit"><svg class="ic"><use href="#i-key"/></svg>Validar licença</button>
+            </form>
+          </section>
+
+          <section class="panel redeem-status">
+            <div class="redeem-lock" id="redeem-lock">
+              <span class="redeem-lock-icon"><svg class="ic"><use href="#i-lock"/></svg></span>
+              <b>Downloads bloqueados</b>
+              <p>Assim que a licença for validada, o canal de downloads é liberado automaticamente.</p>
+              <div class="redeem-steps">
+                <span><i>1</i>Entre com sua conta</span>
+                <span><i>2</i>Cole a licença KeyAuth</span>
+                <span><i>3</i>Acesse os downloads</span>
+              </div>
+            </div>
+            <div class="redeem-ok" id="redeem-ok" hidden>
+              <span class="redeem-ok-icon"><svg class="ic"><use href="#i-check"/></svg></span>
+              <b>Licença ativa</b>
+              <p id="redeem-ok-text">Sua licença foi validada com sucesso.</p>
+              <div class="redeem-meta">
+                <div><span>Plano</span><b id="redeem-plan">—</b></div>
+                <div><span>Expira</span><b id="redeem-expires">—</b></div>
+                <div><span>Chave</span><b id="redeem-key-masked">—</b></div>
+              </div>
+              <button class="btn btn-accent btn-block" type="button" id="redeem-go-downloads"><svg class="ic"><use href="#i-download"/></svg>Acessar downloads</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CUSTOMIZE ================= -->
+    <section class="view" id="view-customize">
+      <div class="page wide">
+        <div class="page-head">
+          <div>
+            <h1>Customizar client</h1>
+            <p class="page-sub">Gerencie suas interfaces personalizadas.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn" type="button"><svg class="ic"><use href="#i-plus"/></svg>Adicionar novo</button>
+            <button class="btn" type="button"><svg class="ic"><use href="#i-save"/></svg>Salvar</button>
+          </div>
+        </div>
+
+        <div class="custom-grid">
+          <!-- identity -->
+          <section class="panel identity">
+            <div class="panel-head">
+              <h3>Identidade visual</h3>
+              <p>Compartilhada entre as interfaces</p>
+            </div>
+            <div class="identity-body">
+              <div class="field">
+                <label>Nome do projeto <span class="count">14/24</span></label>
+                <input class="input" type="text" value="Vexor Services" spellcheck="false">
+                <p class="hint">Até duas palavras. O mesmo nome aparece nas duas interfaces.</p>
+              </div>
+
+              <div class="field">
+                <label>Cor principal</label>
+                <div class="color-line">
+                  <span class="color-chip"></span>
+                  <input class="input hex" type="text" value="#0075FF" spellcheck="false">
+                </div>
+                <div class="swatches">
+                  <button class="swatch sel" type="button" style="background:#0075ff" aria-label="Azul"></button>
+                  <button class="swatch" type="button" style="background:#1d9bf0" aria-label="Azul claro"></button>
+                  <button class="swatch" type="button" style="background:#22c55e" aria-label="Verde"></button>
+                  <button class="swatch" type="button" style="background:#ef4444" aria-label="Vermelho"></button>
+                  <button class="swatch" type="button" style="background:#a855f7" aria-label="Roxo"></button>
+                  <button class="swatch" type="button" style="background:#f4f4f5" aria-label="Branco"></button>
+                  <button class="swatch" type="button" style="background:#111115" aria-label="Preto"></button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Imagens</label>
+                <p class="hint" style="margin-top:-2px">Opcionais e independentes.</p>
+              </div>
+
+              <span class="upload-label">Logo do Loader</span>
+              <div class="upload">
+                <span class="thumb thumb-logo"><svg class="ic"><use href="#i-image"/></svg></span>
+                <span class="upload-copy"><b>Imagem padrão</b><small>PNG, JPG, WebP</small></span>
+                <button class="mini" type="button" aria-label="Trocar logo"><svg class="ic"><use href="#i-image"/></svg></button>
+                <button class="mini" type="button" aria-label="Remover logo"><svg class="ic"><use href="#i-trash"/></svg></button>
+              </div>
+
+              <span class="upload-label">Avatar do Client</span>
+              <div class="upload">
+                <span class="thumb thumb-avatar">V</span>
+                <span class="upload-copy"><b>Vexor</b><small>PNG, JPG, WebP</small></span>
+                <button class="mini" type="button" aria-label="Trocar avatar"><svg class="ic"><use href="#i-image"/></svg></button>
+                <button class="mini" type="button" aria-label="Remover avatar"><svg class="ic"><use href="#i-trash"/></svg></button>
+              </div>
+            </div>
+            <div class="identity-foot">
+              <button class="btn btn-accent btn-block" type="button"><svg class="ic"><use href="#i-download"/></svg>Gerar Loader</button>
+            </div>
+          </section>
+
+          <!-- preview -->
+          <section class="panel preview">
+            <div class="prev-head">
+              <h3>Pré-visualização</h3>
+              <div class="seg">
+                <button type="button"><svg class="ic"><use href="#i-monitor"/></svg>Loader</button>
+                <button type="button" class="on"><svg class="ic"><use href="#i-gear"/></svg>Client</button>
+              </div>
+              <button class="mini expand" type="button" aria-label="Expandir"><svg class="ic"><use href="#i-expand"/></svg></button>
+            </div>
+
+            <div class="prev-tabs">
+              <button class="ptab on" type="button">Login</button>
+              <button class="ptab" type="button">Register</button>
+              <button class="ptab" type="button">Products</button>
+              <button class="ptab" type="button">Config</button>
+              <button class="reset" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Reiniciar</button>
+            </div>
+
+            <div class="stage">
+              <div class="client">
+                <div class="c-top">
+                  <span class="c-mark">V</span>
+                  <span class="c-name">VEXOR</span>
+                  <span class="c-div"></span>
+                  <span class="c-play">Play</span>
+                  <div class="c-nav">
+                    <span class="on"><svg class="ic"><use href="#i-home"/></svg></span>
+                    <span><svg class="ic"><use href="#i-chevd"/></svg></span>
+                    <span><svg class="ic"><use href="#i-play"/></svg></span>
+                    <span><svg class="ic"><use href="#i-monitor"/></svg></span>
+                  </div>
+                  <div class="c-right">
+                    <span class="c-dodo">d</span>
+                    <span class="c-div"></span>
+                    <span class="c-util"><svg class="ic"><use href="#i-gear"/></svg></span>
+                    <span class="c-util"><svg class="ic"><use href="#i-ext"/></svg></span>
+                    <span class="c-util"><svg class="ic"><use href="#i-x"/></svg></span>
+                  </div>
+                </div>
+
+                <div class="c-body">
+                  <div class="c-left">
+                    <div class="c-cover">
+                      <span class="beam"></span>
+                      <span class="c-cover-sub">BOOYAH! EVENTO</span>
+                      <span class="c-cover-tag">FREE FIRE</span>
+                    </div>
+                    <div class="c-meta">
+                      <div class="c-meta-row"><span>Plan</span><b>default</b></div>
+                      <div class="c-meta-row"><span>Expires</span><b>2026-11-24</b></div>
+                      <div class="c-meta-row"><span>Activated</span><b>2026-11-23</b></div>
+                    </div>
+                    <div class="c-active">
+                      <span class="c-check"><svg class="ic"><use href="#i-check"/></svg></span>
+                      <div><b>KEY ACTIVE</b><small>Vexor Free Fire</small></div>
+                    </div>
+                    <div class="c-updated">Vexor Free Fire is up to date.</div>
+                  </div>
+
+                  <div class="c-main">
+                    <div class="c-hero">
+                      <span class="word">FF</span>
+                      <div class="c-hero-copy">
+                        <span class="c-eyebrow">ESP OVERLAY</span>
+                        <div class="c-hero-title">FREE FIRE</div>
+                        <p>Aimbot, ESP, silent aim and skin changer in one overlay.</p>
+                      </div>
+                      <span class="c-pill">INJECTED</span>
+                    </div>
+
+                    <div class="c-license">
+                      <span class="c-check lg"><svg class="ic"><use href="#i-check"/></svg></span>
+                      <div>
+                        <b>KEY ACTIVATED</b>
+                        <small>ESP Overlay is ready to inject into Free Fire.<br>Valid: today · Server: default</small>
+                      </div>
+                      <div class="c-license-meta">
+                        <div><span>PLAN</span><b>default</b></div>
+                        <div><span>EXPIRES</span><b>2026-11-24</b></div>
+                      </div>
+                    </div>
+
+                    <div class="c-included">
+                      <span class="c-label">INCLUDED</span>
+                      <div class="c-chips">
+                        <span class="c-chip"><svg class="ic"><use href="#i-check"/></svg>Aimbot</span>
+                        <span class="c-chip"><svg class="ic"><use href="#i-check"/></svg>ESP</span>
+                        <span class="c-chip"><svg class="ic"><use href="#i-check"/></svg>Silent Aim</span>
+                        <span class="c-chip"><svg class="ic"><use href="#i-check"/></svg>Skin Changer</span>
+                      </div>
+                    </div>
+
+                    <div class="c-launch">
+                      <div>
+                        <b>Ready to launch</b>
+                        <p>We open Free Fire and attach the overlay for you.</p>
+                      </div>
+                      <button class="c-inject" type="button"><svg class="ic"><use href="#i-play"/></svg>INJECT</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="prev-foot">
+              <span>600 × 370 px</span>
+              <span>100%</span>
+              <div class="prev-foot-right">
+                <span class="color-mini"></span>
+                <span>#0075FF</span>
+                <label class="check-neutro"><i></i>Neutro</label>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KEYS ================= -->
+    <section class="view" id="view-keys">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h1>Gerenciar licenças</h1>
+            <p class="page-sub">Gere chaves de cadastro exclusivas para cada menu.</p>
+          </div>
+        </div>
+
+        <section class="panel license-new">
+          <h3>Nova licença</h3>
+          <p>Selecione o menu e o plano da key.</p>
+
+          <div class="license-form">
+            <div class="fld">
+              <label>Menu</label>
+              <div class="select blue">
+                <select>
+                  <option>Vexor Menu</option>
+                </select>
+                <svg class="ic"><use href="#i-chevd"/></svg>
+              </div>
+              <p class="format">Formato: <em>VEXOR-XXXXX-XXXXX-XXXXX-DIARIO</em></p>
+            </div>
+            <div class="fld">
+              <label>Plano</label>
+              <div class="select">
+                <select>
+                  <option>Diário (1 dia)</option>
+                  <option>Semanal (7 dias)</option>
+                  <option>Mensal (30 dias)</option>
+                </select>
+                <svg class="ic"><use href="#i-chevd"/></svg>
+              </div>
+            </div>
+            <button class="btn btn-accent gen" type="button"><svg class="ic"><use href="#i-plus"/></svg>Gerar key</button>
+          </div>
+        </section>
+
+        <div class="licenses-head">
+          <h3>Licenças geradas <span class="badge">0</span></h3>
+          <div class="licenses-actions">
+            <div class="select small">
+              <select>
+                <option>Todos os menus</option>
+                <option>Vexor Menu</option>
+              </select>
+              <svg class="ic"><use href="#i-chevd"/></svg>
+            </div>
+            <button class="btn" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Atualizar</button>
+          </div>
+        </div>
+
+        <div class="table">
+          <div class="trow">
+            <span>Menu</span>
+            <span>Key</span>
+            <span>Plano</span>
+            <span>Conta</span>
+            <span>Validade</span>
+            <span>Status</span>
+            <span>Ações</span>
+          </div>
+          <div class="tempty">
+            <span class="tempty-icon"><svg class="ic"><use href="#i-key"/></svg></span>
+            <b>Nenhuma licença encontrada</b>
+            <p>As licenças que você gerar serão exibidas aqui.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HISTORY ================= -->
+    <section class="view" id="view-history">
+      <div class="page wide hist-page">
+        <div class="page-head hist-head">
+          <div>
+            <h1>Histórico de builds</h1>
+            <p class="page-sub">Injeção, licença, IP e eventos da conta em tempo real.</p>
+          </div>
+          <div class="hist-actions">
+            <span class="live" id="hist-live" data-state="pending" role="status"><i></i><span id="hist-live-label">Conectando</span></span>
+            <span class="hist-sync" id="hist-sync">aguardando bridge</span>
+            <button class="btn" type="button" id="hist-refresh"><svg class="ic"><use href="#i-refresh"/></svg>Atualizar</button>
+          </div>
+        </div>
+
+        <div class="hist-banner" id="hist-banner" hidden>
+          <svg class="ic"><use href="#i-alert"/></svg>
+          <div>
+            <b>Bridge local offline</b>
+            <p id="hist-banner-text">Abra o painel pelo atalho Abrir painel Vexor.cmd para carregar os dados desta máquina.</p>
+          </div>
+          <a class="btn" href="http://127.0.0.1:8787/" id="hist-banner-link" hidden>Abrir painel local</a>
+        </div>
+
+        <div class="hist-grid">
+          <div class="hist-main">
+            <div class="stat-grid">
+              <article class="stat">
+                <div class="stat-top">
+                  <span class="stat-icon"><svg class="ic"><use href="#i-bolt"/></svg></span>
+                  <span class="stat-label">Injeção</span>
+                  <span class="badge-state idle" id="inject-badge">—</span>
+                </div>
+                <b class="stat-value" id="inject-value">Aguardando bridge</b>
+                <p class="stat-note" id="inject-note">Sem dados desta máquina ainda.</p>
+                <div class="stat-meta">
+                  <div><span>Processo</span><b id="inject-process">—</b></div>
+                  <div><span>PID</span><b id="inject-pid">—</b></div>
+                  <div><span>Iniciado</span><b id="inject-started">—</b></div>
+                </div>
+              </article>
+
+              <article class="stat">
+                <div class="stat-top">
+                  <span class="stat-icon"><svg class="ic"><use href="#i-cpu"/></svg></span>
+                  <span class="stat-label">Menu</span>
+                  <span class="badge-state idle" id="menu-badge">—</span>
+                </div>
+                <b class="stat-value" id="menu-value">Não detectado</b>
+                <p class="stat-note" id="menu-note">Aguardando leitura do processo.</p>
+                <div class="stat-meta">
+                  <div><span>Módulo</span><b id="menu-module">0xVoid Internal.dll</b></div>
+                  <div><span>Detecção</span><b id="menu-detection">—</b></div>
+                  <div><span>DLL</span><b id="menu-dll">—</b></div>
+                </div>
+              </article>
+
+              <article class="stat">
+                <div class="stat-top">
+                  <span class="stat-icon"><svg class="ic"><use href="#i-clock"/></svg></span>
+                  <span class="stat-label">Licença</span>
+                  <span class="badge-state idle" id="license-badge">—</span>
+                </div>
+                <b class="stat-value license-value" id="license-countdown">--d --h --m --s</b>
+                <p class="stat-note" id="license-note">Consultando KeyAuth.</p>
+                <div class="license-bar" id="license-bar"><i id="license-fill" style="width:0%"></i></div>
+                <div class="license-foot"><span id="license-ratio">—</span><span id="license-expires">—</span></div>
+                <div class="stat-meta">
+                  <div><span>Conta</span><b id="license-account">—</b></div>
+                  <div><span>Plano</span><b id="license-plan">—</b></div>
+                  <div><span>Key</span><b id="license-key">—</b></div>
+                </div>
+              </article>
+
+              <article class="stat">
+                <div class="stat-top">
+                  <span class="stat-icon"><svg class="ic"><use href="#i-wifi"/></svg></span>
+                  <span class="stat-label">IP público</span>
+                  <span class="badge-state idle" id="ip-badge">—</span>
+                </div>
+                <b class="stat-value mono" id="ip-value">—</b>
+                <p class="stat-note" id="ip-location">Consultando rede.</p>
+                <div class="stat-meta">
+                  <div><span>Provedor</span><b id="ip-isp">—</b></div>
+                  <div><span>Fuso</span><b id="ip-timezone">—</b></div>
+                  <div><span>Atualizado</span><b id="ip-updated">—</b></div>
+                </div>
+              </article>
+            </div>
+
+            <section class="panel timeline-panel">
+              <header class="tp-head">
+                <div>
+                  <h3>Linha do tempo</h3>
+                  <p>Eventos de injeção, licença, rede e segurança.</p>
+                </div>
+                <div class="filters" id="hist-filters" role="group" aria-label="Filtrar eventos">
+                  <button class="filter on" type="button" data-filter="all">Todos</button>
+                  <button class="filter" type="button" data-filter="injection">Injeção</button>
+                  <button class="filter" type="button" data-filter="license">Licença</button>
+                  <button class="filter" type="button" data-filter="network">Rede</button>
+                  <button class="filter" type="button" data-filter="security">Segurança</button>
+                  <button class="filter" type="button" data-filter="build">Build</button>
+                  <button class="filter" type="button" data-filter="discord">Discord</button>
+                </div>
+              </header>
+              <div class="timeline" id="hist-events">
+                <div class="timeline-empty">Carregando eventos…</div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="hist-side">
+            <section class="panel profile-card" id="profile-client">
+              <header class="profile-head">
+                <span class="profile-role">Cliente</span>
+                <span class="profile-src" id="client-src">—</span>
+              </header>
+              <div class="profile-body">
+                <span class="profile-avatar" id="client-avatar"><span id="client-initials">CL</span><img id="client-img" alt="" hidden></span>
+                <div class="profile-copy">
+                  <b id="client-name">Cliente Vexor</b>
+                  <span id="client-handle">—</span>
+                </div>
+              </div>
+              <div class="profile-foot">
+                <div><span>Conta</span><b id="client-account">—</b></div>
+                <div><span>Licença</span><b id="client-license">—</b></div>
+              </div>
+            </section>
+
+            <section class="panel profile-card profile-owner" id="profile-owner">
+              <header class="profile-head">
+                <span class="profile-role"><svg class="ic"><use href="#i-crown"/></svg>Dono</span>
+                <span class="profile-src" id="owner-src">—</span>
+              </header>
+              <div class="profile-body">
+                <span class="profile-avatar" id="owner-avatar"><span id="owner-initials">DN</span><img id="owner-img" alt="" hidden></span>
+                <div class="profile-copy">
+                  <b id="owner-name">Dono</b>
+                  <span id="owner-handle">@dono</span>
+                </div>
+              </div>
+              <div class="profile-foot">
+                <div><span>Origem</span><b id="owner-source">—</b></div>
+                <div><span>Discord</span><b id="owner-discord">—</b></div>
+              </div>
+            </section>
+
+            <section class="panel side-card">
+              <div class="side-card-head">
+                <h3>Build atual</h3>
+                <span class="badge-state idle" id="build-badge">—</span>
+              </div>
+              <div class="side-rows">
+                <div class="side-row"><span>Arquivo</span><b id="build-name">—</b></div>
+                <div class="side-row"><span>Tamanho</span><b id="build-size">—</b></div>
+                <div class="side-row"><span>Modificado</span><b id="build-modified">—</b></div>
+                <div class="side-row"><span>SHA-256</span><b class="mono" id="build-hash">—</b></div>
+                <div class="side-row"><span>Proteção</span><b id="build-protection">—</b></div>
+              </div>
+            </section>
+
+            <section class="panel side-card">
+              <div class="side-card-head">
+                <h3>Uso local</h3>
+                <span class="badge-state idle" id="usage-badge">—</span>
+              </div>
+              <div class="usage">
+                <div><b id="usage-launches">0</b><span>lançamentos</span></div>
+                <div><b id="usage-online">0s</b><span>tempo conectado</span></div>
+              </div>
+            </section>
+
+            <section class="panel side-card">
+              <div class="side-card-head">
+                <h3>Bridge local</h3>
+                <span class="badge-state idle" id="bridge-badge">—</span>
+              </div>
+              <div class="side-rows">
+                <div class="side-row"><span>Endereço</span><b class="mono" id="bridge-address">127.0.0.1</b></div>
+                <div class="side-row"><span>Ativo há</span><b id="bridge-uptime">—</b></div>
+                <div class="side-row"><span>Modo</span><b id="bridge-mode">somente leitura</b></div>
+                <div class="side-row"><span>Último dado</span><b id="bridge-last">—</b></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EMPTY / SECONDARY ================= -->
+    <section class="view" id="view-empty">
+      <div class="page">
+        <h1 id="empty-title">Minhas configurações</h1>
+        <p class="page-sub" id="empty-sub">Seus temas e preferências ficarão aqui.</p>
+        <div class="empty-box">
+          <span class="empty-icon"><svg class="ic"><use id="empty-icon-use" href="#i-settings"/></svg></span>
+          <b>Nada por aqui ainda</b>
+          <p>Esta área será preenchida em breve.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="auth-gate" id="auth-gate" hidden>
+  <span class="auth-glow" aria-hidden="true"></span>
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="logo-mark">V</span>
+      <span class="brand-name">VEXOR</span>
+    </div>
+    <div class="auth-tabs" role="tablist" aria-label="Acesso ao painel">
+      <button class="auth-tab active" type="button" role="tab" id="auth-tab-login" aria-selected="true" aria-controls="auth-form">Entrar</button>
+      <button class="auth-tab" type="button" role="tab" id="auth-tab-register" aria-selected="false" aria-controls="auth-register">Criar conta</button>
+    </div>
+    <div class="auth-heading">
+      <span class="auth-eyebrow" id="auth-eyebrow">ACESSO DO CLIENTE</span>
+      <h1 id="auth-title">Entrar no painel</h1>
+      <p id="auth-subtitle">Use sua conta local ou KeyAuth. Apenas usuário e senha.</p>
+    </div>
+    <form class="auth-form" id="auth-form" role="tabpanel" aria-labelledby="auth-tab-login">
+      <div class="auth-field">
+        <label for="auth-username">Usuário</label>
+        <div class="auth-input-wrap">
+          <svg class="ic"><use href="#i-user"/></svg>
+          <input id="auth-username" name="username" type="text" placeholder="seu usuário" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+      </div>
+      <div class="auth-field">
+        <label for="auth-password">Senha</label>
+        <div class="auth-input-wrap">
+          <svg class="ic"><use href="#i-lock"/></svg>
+          <input id="auth-password" name="password" type="password" placeholder="sua senha" autocomplete="current-password" required>
+        </div>
+      </div>
+      <p class="auth-error" id="auth-error" role="alert" hidden></p>
+      <button class="btn btn-accent auth-submit" type="submit" id="auth-submit">Entrar</button>
+    </form>
+    <form class="auth-form" id="auth-register" role="tabpanel" aria-labelledby="auth-tab-register" hidden>
+      <div class="auth-field">
+        <label for="auth-reg-username">Usuário</label>
+        <div class="auth-input-wrap">
+          <svg class="ic"><use href="#i-user"/></svg>
+          <input id="auth-reg-username" name="username" type="text" placeholder="3 a 24 caracteres" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required>
+        </div>
+      </div>
+      <div class="auth-field">
+        <label for="auth-reg-password">Senha</label>
+        <div class="auth-input-wrap">
+          <svg class="ic"><use href="#i-lock"/></svg>
+          <input id="auth-reg-password" name="password" type="password" placeholder="mínimo de 6 caracteres" autocomplete="new-password" minlength="6" required>
+        </div>
+      </div>
+      <div class="auth-field">
+        <label for="auth-reg-confirm">Confirmar senha</label>
+        <div class="auth-input-wrap">
+          <svg class="ic"><use href="#i-lock"/></svg>
+          <input id="auth-reg-confirm" name="confirm" type="password" placeholder="repita a senha" autocomplete="new-password" minlength="6" required>
+        </div>
+      </div>
+      <p class="auth-note"><svg class="ic"><use href="#i-key"/></svg><span>Cadastro gratuito e sem e-mail. A licença KeyAuth é pedida em <b>Resgatar licença</b> antes de liberar os downloads.</span></p>
+      <p class="auth-error" id="auth-register-error" role="alert" hidden></p>
+      <button class="btn btn-accent auth-submit" type="submit" id="auth-register-submit">Criar conta</button>
+    </form>
+    <div class="auth-foot">
+      <span><svg class="ic"><use href="#i-shield"/></svg>Conexão local protegida</span>
+      <span>KeyAuth 1.3</span>
+    </div>
+  </div>
+</div>
+
+<div class="auth-boot" id="auth-boot">
+  <span class="logo-mark">V</span>
+  <span>Verificando sessão…</span>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/history.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
