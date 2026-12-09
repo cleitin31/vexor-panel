@@ -1,0 +1,13 @@
+{
+  "name": "vexor-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vexor client panel served online with a small Node bridge",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
